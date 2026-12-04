@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIGEDIN Académico · Clon mejorado (Estudiante)</title>
+  <meta name="description" content="Prototipo frontend del rediseño de SIGEDIN Académico con datos ficticios." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    // Aplica el tema guardado antes de pintar para evitar parpadeo.
+    try { var t = JSON.parse(localStorage.getItem('sigedin:tema')); if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <div class="app" id="app">
+    <!-- 1. Barra lateral -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">UP</span>
+        <div class="brand-text">
+          <strong>SIGEDIN</strong>
+          <span>Académico · Uniputumayo</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="Cerrar menú" data-tip="Cerrar menú"></button>
+      </div>
+      <div class="role-badge">
+        <span class="role-label">Rol activo</span>
+        <strong class="role-value">Estudiante</strong>
+      </div>
+      <nav id="nav" class="nav" aria-label="Secciones"></nav>
+      <div class="sidebar-foot">Prototipo con datos ficticios</div>
+    </aside>
+    <div class="overlay" id="overlay" hidden></div>
+
+    <!-- 2. Columna principal -->
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false" data-tip="Abrir menú"></button>
+        <h1 class="page-title" id="pageTitle">Inicio</h1>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Cambiar tema" data-tip="Cambiar tema"></button>
+          <div class="popover-wrap">
+            <button class="icon-btn" id="notifBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Notificaciones" data-tip="Notificaciones"></button>
+            <span class="dot" id="notifDot" aria-hidden="true"></span>
+            <div class="popover" id="notifMenu" hidden></div>
+          </div>
+          <div class="popover-wrap">
+            <button class="profile-btn" id="profileBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menú de perfil">
+              <span class="avatar" id="avatar" aria-hidden="true"></span>
+              <span class="profile-name" id="profileName"></span>
+            </button>
+            <div class="popover" id="profileMenu" hidden></div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="content" tabindex="-1" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- 3. Elementos flotantes -->
+  <button class="fab" id="helpBtn" type="button" aria-label="Ayuda" data-tip="Ayuda"></button>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle"></h2>
+        <button class="icon-btn" id="modalClose" type="button" aria-label="Cerrar ventana" data-tip="Cerrar ventana"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Datos ficticios (archivo local; funciona sin servidor) -->
+  <script src="js/data/mock-data.js"></script>
+  <!-- Núcleo -->
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/views/shared.js"></script>
+  <!-- Vistas -->
+  <script src="js/views/inicio.js"></script>
+  <script src="js/views/mis-unidades.js"></script>
+  <script src="js/views/cursos.js"></script>
+  <script src="js/views/planeacion.js"></script>
+  <script src="js/views/habilitaciones.js"></script>
+  <script src="js/views/supletorios.js"></script>
+  <script src="js/views/curso-intensivo.js"></script>
+  <script src="js/views/ciecyt.js"></script>
+  <script src="js/views/servicios.js"></script>
+  <!-- Arranque -->
+  <script src="js/main.js"></script>
+</body>
+</html>
