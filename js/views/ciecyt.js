@@ -26,13 +26,22 @@
         return '<article class="card h-card"><div><h3>' + esc(c.titulo) + '</h3><div class="meta"><span>' + SIG.badge(c.tipo, 'info') + '</span><span>Línea: ' + esc(c.linea) + '</span><span>' + SIG.icon('calendar', 15) + 'Cierra ' + SIG.fmtFecha(c.cierre) + '</span></div></div>' +
           '<div class="row-actions"><button class="btn btn-secondary btn-sm" type="button" data-det="' + c.id + '">Ver detalle</button>' +
           '<button class="btn ' + (g ? 'btn-primary' : 'btn-ghost') + ' btn-sm" type="button" data-sav="' + c.id + '" aria-pressed="' + g + '">' + (g ? '✓ Guardada' : 'Guardar') + '</button></div></article>';
-      }).join('') : SIG.emptyState('Sin convocatorias', 'No hay resultados para este filtro.');
+      }).join('') : SIG.emptyState(
+        'Sin convocatorias',
+        'No hay resultados para este filtro.',
+        (q || f.linea !== 'todas' || f.sav) ? '<button class="btn btn-secondary btn-sm" type="button" data-clear-filters>Limpiar filtros</button>' : ''
+      );
     }
 
     $('#kQ', root).addEventListener('input', function () { f.q = this.value; draw(); });
     $('#kLin', root).addEventListener('change', function () { f.linea = this.value; draw(); });
     $('#kSav', root).addEventListener('change', function () { f.sav = this.checked; draw(); });
     $('#kList', root).addEventListener('click', function (e) {
+      if (e.target.closest('[data-clear-filters]')) {
+        f.q = ''; f.linea = 'todas'; f.sav = false;
+        $('#kQ', root).value = ''; $('#kLin', root).value = 'todas'; $('#kSav', root).checked = false;
+        draw(); return;
+      }
       var d = e.target.closest('[data-det]'), s = e.target.closest('[data-sav]');
       if (d) {
         var c = C.convocatorias.filter(function (x) { return x.id === d.getAttribute('data-det'); })[0];

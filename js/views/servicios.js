@@ -36,8 +36,8 @@
             SIG.ui.toast('Solicitud enviada: ' + op + '.', 'ok'); draw();
           } }] });
       } else {
-        SIG.ui.modal({ title: s.nombre, body: '<p>' + esc(s.desc) + '</p><p class="muted small">En el sistema real este acceso abre otro módulo. En este prototipo solo se simula.</p>',
-          actions: [{ label: 'Cerrar', kind: 'secondary' }, { label: 'Abrir (simulado)', kind: 'primary', onClick: function () { SIG.ui.toast(s.nombre + ': acceso simulado.', 'info'); } }] });
+        SIG.ui.modal({ title: s.nombre, body: '<p>' + esc(s.desc) + '</p><p class="muted small">Este servicio se gestiona desde el módulo institucional correspondiente.</p>',
+          actions: [{ label: 'Cerrar', kind: 'secondary' }, { label: 'Abrir módulo', kind: 'primary', onClick: function () { SIG.ui.toast('Abriendo ' + s.nombre + '...', 'info'); } }] });
       }
     });
     draw();

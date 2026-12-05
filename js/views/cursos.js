@@ -31,7 +31,15 @@
 
     function draw() {
       var l = lista(), hist = f.tab === 'historial';
-      if (!l.length) { $('#cTable', root).innerHTML = SIG.emptyState('Sin cursos', 'No hay cursos que coincidan con la búsqueda.'); return; }
+      var hasFilter = !!(f.q.trim() || (hist && (f.estado !== 'todos' || f.periodo !== 'todos')));
+      if (!l.length) {
+        $('#cTable', root).innerHTML = SIG.emptyState(
+          'Sin cursos',
+          'No hay cursos que coincidan con la búsqueda.',
+          hasFilter ? '<button class="btn btn-secondary btn-sm" type="button" data-clear-filters>Limpiar filtros</button>' : ''
+        );
+        return;
+      }
       $('#cTable', root).innerHTML =
         '<table class="data-table table-cards"><thead><tr><th>Código</th><th>Asignatura</th><th>Docente</th>' + (hist ? '<th>Periodo</th>' : '') + '<th>' + (hist ? 'Nota final' : 'Promedio parcial') + '</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' +
         l.map(function (a) {
@@ -58,6 +66,11 @@
     $('#cEst', root).addEventListener('change', function () { f.estado = this.value; draw(); });
     $('#cPer', root).addEventListener('change', function () { f.periodo = this.value; draw(); });
     $('#cTable', root).addEventListener('click', function (e) {
+      if (e.target.closest('[data-clear-filters]')) {
+        f.q = ''; f.estado = 'todos'; f.periodo = 'todos';
+        $('#cQ', root).value = ''; $('#cEst', root).value = 'todos'; $('#cPer', root).value = 'todos';
+        draw(); return;
+      }
       var d = e.target.closest('[data-detail]'), s = e.target.closest('[data-fav]');
       if (d) SIG.openCourse(d.getAttribute('data-detail'), draw);
       if (s) { var on = SIG.toggleFav(s.getAttribute('data-fav')); SIG.ui.toast(on ? 'Agregada a favoritas.' : 'Quitada de favoritas.', 'info'); draw(); }

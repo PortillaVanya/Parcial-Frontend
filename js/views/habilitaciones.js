@@ -26,7 +26,14 @@
       var l = base.filter(function (a) {
         return (f.estado === 'todos' || estadoDe(a) === f.estado) && (!q || (a.nombre + ' ' + a.docente).toLowerCase().indexOf(q) !== -1);
       });
-      if (!l.length) { $('#hTable', root).innerHTML = SIG.emptyState('Sin asignaturas', 'No hay asignaturas que coincidan con el filtro.'); return; }
+      if (!l.length) {
+        $('#hTable', root).innerHTML = SIG.emptyState(
+          'Sin asignaturas',
+          'No hay asignaturas que coincidan con el filtro.',
+          (q || f.estado !== 'todos') ? '<button class="btn btn-secondary btn-sm" type="button" data-clear-filters>Limpiar filtros</button>' : ''
+        );
+        return;
+      }
       $('#hTable', root).innerHTML = '<table class="data-table table-cards"><thead><tr><th>Asignatura</th><th>Docente</th><th>Periodo</th><th>Nota definitiva</th><th>Estado</th><th>Acción</th></tr></thead><tbody>' +
         l.map(function (a) {
           var st = estadoDe(a);
@@ -34,7 +41,7 @@
           var action = st === 'Disponible' ? '<button class="btn btn-primary btn-sm" type="button" data-req="' + a.id + '">Solicitar</button>'
             : st === 'Solicitada' ? '<button class="btn btn-ghost btn-sm" type="button" data-cancel="' + a.id + '">Cancelar solicitud</button>'
             : '<span class="muted small">Nota inferior a 2.0</span>';
-          return '<tr><td class="cell-main" data-label="Asignatura">' + esc(a.nombre) + '</td><td data-label="Docente">' + esc(a.docente) + '</td><td data-label="Periodo">' + a.periodo + '</td>' +
+          return '<tr class="subj-' + SIG.colorIdx(a) + '"><td class="cell-main" data-label="Asignatura"><span class="subj-dot"></span>' + esc(a.nombre) + '</td><td data-label="Docente">' + esc(a.docente) + '</td><td data-label="Periodo">' + a.periodo + '</td>' +
             '<td data-label="Nota">' + SIG.fmtNota(a.notaFinal) + '</td><td data-label="Estado">' + badge + '</td><td data-label="Acción"><div class="row-actions">' + action + '</div></td></tr>';
         }).join('') + '</tbody></table>';
     }
@@ -42,6 +49,10 @@
     $('#hQ', root).addEventListener('input', function () { f.q = this.value; draw(); });
     $('#hEst', root).addEventListener('change', function () { f.estado = this.value; draw(); });
     $('#hTable', root).addEventListener('click', function (e) {
+      if (e.target.closest('[data-clear-filters]')) {
+        f.q = ''; f.estado = 'todos'; $('#hQ', root).value = ''; $('#hEst', root).value = 'todos';
+        draw(); return;
+      }
       var r = e.target.closest('[data-req]'), c = e.target.closest('[data-cancel]');
       if (r) {
         var a = SIG.cursoPorId(r.getAttribute('data-req'));

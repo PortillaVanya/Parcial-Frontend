@@ -76,15 +76,21 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   };
 
-  /* Estados vacío y error reutilizables. */
-  SIG.emptyState = function (title, text) {
-    return '<div class="state"><div class="state-ico">' + SIG.icon('inbox', 32) + '</div><h3>' + SIG.esc(title) + '</h3><p>' + SIG.esc(text || '') + '</p></div>';
+  /* Estados de carga, vacío y error reutilizables. */
+  SIG.emptyState = function (title, text, actionHtml) {
+    return '<div class="state"><div class="state-ico">' + SIG.icon('inbox', 32) + '</div><h3>' + SIG.esc(title) + '</h3><p>' + SIG.esc(text || '') + '</p>' + (actionHtml || '') + '</div>';
   };
-  SIG.errorState = function (text) {
-    return '<div class="state state-error"><div class="state-ico">' + SIG.icon('alert', 32) + '</div><h3>No se pudo mostrar esta vista</h3><p>' + SIG.esc(text || 'Intenta de nuevo.') + '</p><button class="btn btn-secondary" type="button" data-retry>Reintentar</button></div>';
+  SIG.errorState = function (text, retryLabel) {
+    return '<div class="state state-error" role="alert"><div class="state-ico">' + SIG.icon('alert', 32) + '</div><h3>No se pudo mostrar esta vista</h3><p>' + SIG.esc(text || 'Intenta de nuevo.') + '</p><button class="btn btn-secondary" type="button" data-retry>' + SIG.esc(retryLabel || 'Reintentar') + '</button></div>';
   };
-  SIG.skeleton = function () {
-    return '<div class="skeleton-wrap" aria-hidden="true"><div class="skeleton sk-h"></div><div class="skeleton sk-card"></div><div class="skeleton sk-card tall"></div></div>';
+  SIG.skeleton = function (kind) {
+    if (kind === 'table') {
+      return '<div class="skeleton-wrap" role="status" aria-label="Cargando tabla"><div class="skeleton sk-h"></div><div class="skeleton sk-row"></div><div class="skeleton sk-row"></div><div class="skeleton sk-row"></div><div class="skeleton sk-row"></div></div>';
+    }
+    if (kind === 'cards') {
+      return '<div class="skeleton-wrap" role="status" aria-label="Cargando tarjetas"><div class="skeleton sk-h"></div><div class="skeleton-grid"><div class="skeleton sk-card"></div><div class="skeleton sk-card"></div><div class="skeleton sk-card"></div><div class="skeleton sk-card"></div></div></div>';
+    }
+    return '<div class="skeleton-wrap" role="status" aria-label="Cargando contenido"><div class="skeleton sk-h"></div><div class="skeleton sk-card"></div><div class="skeleton sk-card tall"></div></div>';
   };
 
   /* Estado compartido de la sesión. */

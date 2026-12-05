@@ -23,11 +23,18 @@
 
     function draw() {
       var l = lista.filter(function (s) { return filtro === 'todos' || s.estado === filtro; });
-      if (!l.length) { $('#sTable', root).innerHTML = SIG.emptyState('Sin solicitudes', 'Aún no hay solicitudes con este estado.'); return; }
+      if (!l.length) {
+        $('#sTable', root).innerHTML = SIG.emptyState(
+          'Sin solicitudes',
+          'Aún no hay solicitudes con este estado.',
+          filtro !== 'todos' ? '<button class="btn btn-secondary btn-sm" type="button" data-clear-filters>Ver todas</button>' : ''
+        );
+        return;
+      }
       $('#sTable', root).innerHTML = '<table class="data-table table-cards"><thead><tr><th>Solicitud</th><th>Fecha</th><th>Asignatura</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' +
         l.map(function (s) {
           var c = SIG.cursoPorId(s.materiaId);
-          return '<tr><td class="cell-main" data-label="Solicitud">' + esc(s.id) + '</td><td data-label="Fecha">' + SIG.fmtFecha(s.fecha) + '</td><td data-label="Asignatura">' + esc(c ? c.nombre : s.materiaId) + '</td>' +
+          return '<tr class="' + (c ? 'subj-' + SIG.colorIdx(c) : '') + '"><td class="cell-main" data-label="Solicitud">' + esc(s.id) + '</td><td data-label="Fecha">' + SIG.fmtFecha(s.fecha) + '</td><td data-label="Asignatura">' + esc(c ? c.nombre : s.materiaId) + '</td>' +
             '<td data-label="Estado">' + SIG.badge(s.estado, kind(s.estado)) + '</td><td data-label="Acciones"><div class="row-actions">' +
             '<button class="btn btn-secondary btn-sm" type="button" data-view="' + s.id + '">Ver detalle</button>' +
             (s.estado === 'En revisión' ? '<button class="btn btn-ghost btn-sm" type="button" data-cancel="' + s.id + '">Cancelar</button>' : '') + '</div></td></tr>';
@@ -58,6 +65,10 @@
     });
     $('#sFil', root).addEventListener('change', function () { filtro = this.value; draw(); });
     $('#sTable', root).addEventListener('click', function (e) {
+      if (e.target.closest('[data-clear-filters]')) {
+        filtro = 'todos'; $('#sFil', root).value = 'todos';
+        draw(); return;
+      }
       var v = e.target.closest('[data-view]'), c = e.target.closest('[data-cancel]');
       if (v) {
         var s = lista.filter(function (x) { return x.id === v.getAttribute('data-view'); })[0], cu = SIG.cursoPorId(s.materiaId);

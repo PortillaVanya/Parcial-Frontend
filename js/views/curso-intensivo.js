@@ -26,12 +26,20 @@
         return '<article class="card h-card"><div><h3>' + esc(c.nombre) + ' ' + (yo ? SIG.badge('Inscrito', 'ok') : '') + '</h3><div class="meta">' +
           '<span>' + SIG.icon('clock', 15) + esc(c.horario) + '</span><span>' + SIG.icon('calendar', 15) + esc(c.fechas) + '</span><span>' + esc(c.intensidad) + '</span><span>' + esc(c.area) + '</span>' +
           '<span>' + (cupos <= 0 ? SIG.badge('Sin cupos', 'danger') : SIG.badge(cupos + ' cupos', cupos <= 5 ? 'warn' : 'ok')) + '</span></div></div>' + btn + '</article>';
-      }).join('') : SIG.emptyState('Sin cursos', 'No hay cursos intensivos con ese criterio.');
+      }).join('') : SIG.emptyState(
+        'Sin cursos',
+        'No hay cursos intensivos con ese criterio.',
+        (q || f.area !== 'todas') ? '<button class="btn btn-secondary btn-sm" type="button" data-clear-filters>Limpiar filtros</button>' : ''
+      );
     }
 
     $('#iQ', root).addEventListener('input', function () { f.q = this.value; draw(); });
     $('#iArea', root).addEventListener('change', function () { f.area = this.value; draw(); });
     $('#iList', root).addEventListener('click', function (e) {
+      if (e.target.closest('[data-clear-filters]')) {
+        f.q = ''; f.area = 'todas'; $('#iQ', root).value = ''; $('#iArea', root).value = 'todas';
+        draw(); return;
+      }
       var i = e.target.closest('[data-in]'), u = e.target.closest('[data-un]');
       if (i) {
         var c = M.intensivos.filter(function (x) { return x.id === i.getAttribute('data-in'); })[0];

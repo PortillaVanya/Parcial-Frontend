@@ -30,7 +30,11 @@
           '<div class="progress" role="progressbar" aria-valuenow="' + avance + '" aria-valuemin="0" aria-valuemax="100" aria-label="Avance"><span style="width:' + avance + '%"></span></div>' +
           '<div class="unit-meta"><span>' + (a.avance != null ? 'Avance ' + avance + ' %' : 'Finalizada · ' + SIG.fmtNota(a.notaFinal)) + '</span></div>' +
           '<div><button class="btn btn-secondary btn-sm" type="button" data-detail="' + a.id + '">Ver detalle</button></div></article>';
-      }).join('') : '<div style="grid-column:1/-1">' + SIG.emptyState('Sin resultados', 'Prueba con otro periodo o quita los filtros.') + '</div>';
+      }).join('') : '<div style="grid-column:1/-1">' + SIG.emptyState(
+        'Sin resultados',
+        'Prueba con otro periodo o quita los filtros.',
+        (q || f.favs) ? '<button class="btn btn-secondary btn-sm" type="button" data-clear-filters>Limpiar filtros</button>' : ''
+      ) + '</div>';
       SIG.pager($('#uPager', root), list.length, f.page, PAGE, function (p) { f.page = p; draw(); window.scrollTo(0, 0); });
     }
 
@@ -38,6 +42,11 @@
     $('#uQ', root).addEventListener('input', function () { f.q = this.value; f.page = 1; draw(); });
     $('#uFav', root).addEventListener('change', function () { f.favs = this.checked; f.page = 1; draw(); });
     $('#uGrid', root).addEventListener('click', function (e) {
+      if (e.target.closest('[data-clear-filters]')) {
+        f.q = ''; f.favs = false; f.page = 1;
+        $('#uQ', root).value = ''; $('#uFav', root).checked = false;
+        draw(); return;
+      }
       var d = e.target.closest('[data-detail]'), s = e.target.closest('[data-fav]');
       if (d) SIG.openCourse(d.getAttribute('data-detail'), draw);
       if (s) { var on = SIG.toggleFav(s.getAttribute('data-fav')); SIG.ui.toast(on ? 'Agregada a favoritas.' : 'Quitada de favoritas.', 'info'); draw(); }

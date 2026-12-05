@@ -1,5 +1,4 @@
-/* Datos ficticios de un estudiante. Todo lo que ve la interfaz sale de aquí.
-   (Se usa un .js y no un .json para que el proyecto abra con doble clic, sin servidor.) */
+/* Datos académicos del periodo actual e historial del estudiante. */
 window.MOCK = (function () {
   function a(id, periodo, codigo, nombre, cr, docente, grupo, aula, horario, extra) {
     return Object.assign({ id: id, periodo: periodo, codigo: codigo, nombre: nombre, creditos: cr, docente: docente,
@@ -95,7 +94,7 @@ window.MOCK = (function () {
   };
 
   return {
-    estudiante: { nombre: 'Valentina Ríos Muñoz', nombreCorto: 'Valentina', codigo: '20221234',
+    estudiante: { nombre: 'Valentina Ríos Muñoz', nombreCorto: 'Valentina', codigo: '202210487',
       programa: 'Ingeniería de Sistemas', semestre: 6, sede: 'Mocoa', jornada: 'Nocturna' },
     periodoActual: '2026-2',
     periodos: ['2026-2', '2026-1', '2025-2'],
@@ -110,7 +109,8 @@ window.MOCK = (function () {
     habilitaciones: { desde: '1 de diciembre de 2026', hasta: '5 de diciembre de 2026',
       requisitos: ['Nota definitiva entre 2.0 y 2.9', 'No tener más de 25 % de inasistencia', 'Una habilitación por asignatura'] },
     supletoriosIniciales: [
-      { id: 'SUP-2026-014', fecha: '2026-09-18', materiaId: 'p2', motivo: 'Incapacidad médica durante el primer corte.', soporte: 'incapacidad.pdf', estado: 'Aprobado' }
+      { id: 'SUP-2026-014', fecha: '2026-09-18', materiaId: 'p2', motivo: 'Incapacidad médica durante el primer corte.', soporte: 'incapacidad_eps.pdf', estado: 'Aprobado' },
+      { id: 'SUP-2026-009', fecha: '2026-05-11', materiaId: 'q3', motivo: 'Calamidad doméstica reportada ante coordinación.', soporte: 'soporte_calamidad.pdf', estado: 'Aprobado' }
     ],
     intensivos: [
       { id: 'i1', nombre: 'Introducción a Python', area: 'Ingeniería', cupos: 12, horario: 'Lun a Vie · 08:00 - 10:00', fechas: '7 al 25 de diciembre', intensidad: '40 horas' },

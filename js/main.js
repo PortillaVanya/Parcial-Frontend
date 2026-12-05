@@ -3,15 +3,15 @@
   var SIG = window.SIG, $ = SIG.$, $$ = SIG.$$, M = window.MOCK, esc = SIG.esc;
 
   var ROUTES = [
-    { key: 'inicio', view: 'inicio', label: 'Inicio', icon: 'home' },
-    { key: 'mis-unidades', view: 'misUnidades', label: 'Mis unidades', icon: 'layers' },
-    { key: 'cursos', view: 'cursos', label: 'Cursos', icon: 'book' },
-    { key: 'planeacion', view: 'planeacion', label: 'Planeación', icon: 'calendar' },
-    { key: 'habilitaciones', view: 'habilitaciones', label: 'Habilitaciones', icon: 'filecheck' },
-    { key: 'supletorios', view: 'supletorios', label: 'Supletorios', icon: 'file' },
-    { key: 'curso-intensivo', view: 'cursoIntensivo', label: 'Curso intensivo', icon: 'zap' },
-    { key: 'ciecyt', view: 'ciecyt', label: 'Ciecyt', icon: 'flask' },
-    { key: 'servicios', view: 'servicios', label: 'Servicios', icon: 'grid' }
+    { key: 'inicio', view: 'inicio', label: 'Inicio', icon: 'home', skeleton: 'default' },
+    { key: 'mis-unidades', view: 'misUnidades', label: 'Mis unidades', icon: 'layers', skeleton: 'cards' },
+    { key: 'cursos', view: 'cursos', label: 'Cursos', icon: 'book', skeleton: 'table' },
+    { key: 'planeacion', view: 'planeacion', label: 'Planeación', icon: 'calendar', skeleton: 'table' },
+    { key: 'habilitaciones', view: 'habilitaciones', label: 'Habilitaciones', icon: 'filecheck', skeleton: 'table' },
+    { key: 'supletorios', view: 'supletorios', label: 'Supletorios', icon: 'file', skeleton: 'table' },
+    { key: 'curso-intensivo', view: 'cursoIntensivo', label: 'Curso intensivo', icon: 'zap', skeleton: 'cards' },
+    { key: 'ciecyt', view: 'ciecyt', label: 'Ciecyt', icon: 'flask', skeleton: 'cards' },
+    { key: 'servicios', view: 'servicios', label: 'Servicios', icon: 'grid', skeleton: 'cards' }
   ];
 
   /* ---------- Iconos de la cabecera ---------- */
@@ -151,22 +151,21 @@
     closePops(null);
     SIG.ui.modal({
       title: 'Cerrar sesión',
-      body: '<p>Esta es una sesión simulada. ¿Deseas cerrarla? Tus preferencias guardadas se conservarán.</p>',
+      body: '<p>¿Deseas salir del portal académico? Tus preferencias guardadas en este navegador se conservarán.</p>',
       actions: [{ label: 'Cancelar', kind: 'secondary' },
-        { label: 'Cerrar sesión', kind: 'primary', onClick: function () { SIG.ui.toast('Sesión cerrada (simulada).', 'info'); location.hash = '#/inicio'; } }]
+        { label: 'Cerrar sesión', kind: 'primary', onClick: function () { SIG.ui.toast('Sesión cerrada.', 'info'); location.hash = '#/inicio'; } }]
     });
   });
 
-  /* ---------- Ayuda flotante ---------- */
+  /* ---------- Ayuda rápida ---------- */
   $('#helpBtn').addEventListener('click', function () {
     SIG.ui.modal({
       title: 'Ayuda rápida',
       body: '<ul class="plain help-list">' +
-        '<li><strong>Menú lateral:</strong> cambia de sección. En el celular se abre con el botón ☰.</li>' +
-        '<li><strong>Horario:</strong> toca una asignatura para ver su detalle; cada color es una asignatura.</li>' +
-        '<li><strong>Tema:</strong> el botón de sol/luna alterna claro y oscuro y se recuerda al recargar.</li>' +
-        '<li><strong>Favoritas y solicitudes:</strong> se guardan en este navegador (memoria local).</li></ul>' +
-        '<p class="muted small">Todos los datos son ficticios.</p>',
+        '<li><strong>Menú lateral:</strong> cambia entre módulos académicos. En pantallas pequeñas se abre desde el botón superior.</li>' +
+        '<li><strong>Horario:</strong> haz clic en una asignatura para ver salón, docente y notas, o filtra desde la leyenda de colores.</li>' +
+        '<li><strong>Tema claro / oscuro:</strong> usa el botón en la barra superior para alternar según tu preferencia.</li>' +
+        '<li><strong>Favoritas y trámites:</strong> tus asignaturas favoritas y solicitudes se mantienen guardadas en el navegador.</li></ul>',
       actions: [{ label: 'Entendido', kind: 'primary' }]
     });
   });
@@ -188,7 +187,7 @@
     document.title = route.label + ' · SIGEDIN Académico';
     closeDrawer(false);
     closePops(null);
-    main.innerHTML = SIG.skeleton();
+    main.innerHTML = SIG.skeleton(route.skeleton);
     main.setAttribute('aria-busy', 'true');
     setTimeout(function () {
       if (my !== token) return;
@@ -197,13 +196,13 @@
         SIG.views[route.view].render(main);
       } catch (err) {
         console.error(err);
-        main.innerHTML = SIG.errorState('Ocurrió un problema al cargar «' + route.label + '».');
+        main.innerHTML = SIG.errorState('Hubo un problema al cargar ' + route.label + '.');
         var r = $('[data-retry]', main); if (r) r.addEventListener('click', render);
       }
       main.removeAttribute('aria-busy');
       window.scrollTo(0, 0);
       main.focus({ preventScroll: true });
-    }, 220);
+    }, 130);
   }
   window.addEventListener('hashchange', render);
   render();

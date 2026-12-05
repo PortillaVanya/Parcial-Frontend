@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SIGEDIN Académico · Clon mejorado (Estudiante)</title>
-  <meta name="description" content="Prototipo frontend del rediseño de SIGEDIN Académico con datos ficticios." />
+  <title>SIGEDIN Académico · Portal Estudiantil</title>
+  <meta name="description" content="Portal académico SIGEDIN para estudiantes de Uniputumayo." />
   <link rel="stylesheet" href="css/styles.css" />
   <script>
     // Aplica el tema guardado antes de pintar para evitar parpadeo.
@@ -30,7 +30,7 @@
         <strong class="role-value">Estudiante</strong>
       </div>
       <nav id="nav" class="nav" aria-label="Secciones"></nav>
-      <div class="sidebar-foot">Prototipo con datos ficticios</div>
+      <div class="sidebar-foot">Uniputumayo · Sede Mocoa</div>
     </aside>
     <div class="overlay" id="overlay" hidden></div>
 
@@ -63,7 +63,7 @@
   <button class="fab" id="helpBtn" type="button" aria-label="Ayuda" data-tip="Ayuda"></button>
   <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
   <div class="modal-backdrop" id="modal" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalBody">
       <div class="modal-head">
         <h2 id="modalTitle"></h2>
         <button class="icon-btn" id="modalClose" type="button" aria-label="Cerrar ventana" data-tip="Cerrar ventana"></button>
@@ -73,7 +73,7 @@
     </div>
   </div>
 
-  <!-- Datos ficticios (archivo local; funciona sin servidor) -->
+  <!-- Datos y utilidades -->
   <script src="js/data/mock-data.js"></script>
   <!-- Núcleo -->
   <script src="js/utils.js"></script>

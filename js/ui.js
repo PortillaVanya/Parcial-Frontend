@@ -31,6 +31,8 @@
     });
     root.hidden = false;
     document.body.classList.add('no-scroll');
+    var helpBtn = $('#helpBtn');
+    if (helpBtn) helpBtn.setAttribute('aria-hidden', 'true');
     if (opts.onOpen) opts.onOpen($('#modalBody'));
     var f = focusables($('.modal', root));
     var target = $('#modalBody [autofocus]') || f[f.length > 1 ? 1 : 0] || $('#modalClose');
@@ -41,10 +43,24 @@
     if (root.hidden) return;
     root.hidden = true;
     document.body.classList.remove('no-scroll');
+    var helpBtn = $('#helpBtn');
+    if (helpBtn) helpBtn.removeAttribute('aria-hidden');
     if (onCloseCb) { var cb = onCloseCb; onCloseCb = null; cb(); }
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus();
   };
   ui.isModalOpen = function () { return !$('#modal').hidden; };
+
+  /* Diálogo de confirmación reutilizable basado en ui.modal. */
+  ui.confirm = function (opts) {
+    ui.modal({
+      title: opts.title || 'Confirmar acción',
+      body: opts.body || '',
+      actions: [
+        { label: opts.cancelLabel || 'Cancelar', kind: 'secondary' },
+        { label: opts.confirmLabel || 'Confirmar', kind: opts.confirmKind || 'primary', onClick: opts.onConfirm }
+      ]
+    });
+  };
 
   document.addEventListener('keydown', function (e) {
     if (!ui.isModalOpen()) return;
@@ -61,19 +77,36 @@
   $('#modalClose').innerHTML = SIG.icon('x');
   $('#modalClose').addEventListener('click', ui.closeModal);
 
-  /* Toast: 4 s, anunciado a lectores de pantalla. */
+  /* Toast: 4 s (pausa al pasar el cursor), cierre manual y anuncio accesible. */
   ui.toast = function (msg, kind) {
     var box = $('#toasts');
     var t = document.createElement('div');
     t.className = 'toast toast-' + (kind || 'ok');
-    t.innerHTML = '<span class="toast-mark" aria-hidden="true">' + ({ ok: '✓', info: 'i', warn: '!', danger: '✕' }[kind || 'ok']) + '</span><span></span>';
-    t.lastChild.textContent = msg;
+    t.setAttribute('aria-atomic', 'true');
+    t.innerHTML =
+      '<span class="toast-mark" aria-hidden="true">' + ({ ok: '✓', info: 'i', warn: '!', danger: '✕' }[kind || 'ok']) + '</span>' +
+      '<span class="toast-msg"></span>' +
+      '<button class="toast-close" type="button" aria-label="Cerrar aviso">×</button>';
+    $('.toast-msg', t).textContent = msg;
+
+    var timer = null;
+    function dismiss() {
+      clearTimeout(timer);
+      if (!t.parentNode) return;
+      t.classList.remove('show');
+      setTimeout(function () { t.remove(); }, 250);
+    }
+    function arm() { clearTimeout(timer); timer = setTimeout(dismiss, 4000); }
+
+    $('.toast-close', t).addEventListener('click', dismiss);
+    t.addEventListener('mouseenter', function () { clearTimeout(timer); });
+    t.addEventListener('mouseleave', arm);
+    t.addEventListener('focusin', function () { clearTimeout(timer); });
+    t.addEventListener('focusout', arm);
+
     box.appendChild(t);
     requestAnimationFrame(function () { t.classList.add('show'); });
-    setTimeout(function () {
-      t.classList.remove('show');
-      setTimeout(function () { t.remove(); }, 300);
-    }, 4000);
+    arm();
     while (box.children.length > 3) box.removeChild(box.firstChild);
   };
 })();
